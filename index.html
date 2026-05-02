@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABC Championship 2026 – National</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1A56DB;--blue2:#0033A0;--orange:#FF6B00;--orange2:#FF8C00;
+  --gold:#FFD700;--bg:#020810;--bg2:#030c1e;
+  --font-head:'Montserrat',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{
+  background:radial-gradient(ellipse at 25% 0%,#001a5c 0%,#000d2e 35%,#020810 100%);
+  min-height:100vh;font-family:'Montserrat',sans-serif;color:#fff;
+}
+@keyframes scan{0%{top:-6px}100%{top:100%}}
+@keyframes stripe{0%{background-position:0% 0%}100%{background-position:200% 0%}}
+@keyframes shimmer{0%{background-position:200% center}100%{background-position:-200% center}}
+@keyframes rowIn{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:translateX(0)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 40px #0033A015,0 0 80px #FF6B0008}50%{box-shadow:0 0 60px #0033A025,0 0 120px #FF6B0015}}
+@keyframes blaze{0%,100%{text-shadow:0 0 10px #FF6B00,0 0 30px #FF8C0088}50%{text-shadow:0 0 20px #FF8C00,0 0 50px #FFB00088}}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes spotL{0%,100%{opacity:.06}50%{opacity:.12}}
+@keyframes spotR{0%,100%{opacity:.08}50%{opacity:.15}}
+@keyframes liveDot{0%,100%{opacity:1}50%{opacity:.5}}
+@keyframes urgentBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+@keyframes mvpSpark{
+  0%{box-shadow:0 0 6px #FFD700,0 0 20px #FF8C00,0 0 40px #FF6B0044;color:#FFD700;}
+  33%{box-shadow:0 0 18px #FFD700,0 0 45px #FFAA00,0 0 75px #FF8C0066;color:#fff;}
+  66%{box-shadow:0 0 25px #FF6B00,0 0 60px #FFD700,0 0 90px #FFB00088;color:#FFD700;}
+  100%{box-shadow:0 0 6px #FFD700,0 0 20px #FF8C00,0 0 40px #FF6B0044;color:#FFD700;}
+}
+@keyframes mvpFlash{0%,45%,55%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.1)}}
+@keyframes mvpRow{0%,100%{background:linear-gradient(90deg,#1a1000,#231400,#1a1000);border-left-color:#FFD70099;}50%{background:linear-gradient(90deg,#261800,#321c00,#261800);border-left-color:#FFD700;}}
+@keyframes mvpName{0%,100%{color:#FFD700;text-shadow:0 0 8px #FFD700,0 0 20px #FF8C00;letter-spacing:.3px;}50%{color:#fff;text-shadow:0 0 18px #FFD700,0 0 40px #FFB000;letter-spacing:.8px;}}
+@keyframes rank1Blink{
+  0%,48%{opacity:1;color:#FFD700;text-shadow:0 0 8px #FFD700,0 0 22px #FF8C00aa,0 0 45px #FF6B0055;}
+  50%{opacity:.15;}
+  52%,100%{opacity:1;color:#FFD700;text-shadow:0 0 14px #FFD700,0 0 35px #FF8C00cc,0 0 65px #FF6B0077;}
+}
+@keyframes rank1Spark{
+  0%,100%{text-shadow:0 0 6px #FFD700,0 0 18px #FF8C00,0 0 35px #FF6B0044;}
+  25%{text-shadow:0 0 20px #FFD700,0 0 50px #FFAA00,0 0 80px #FF8C0088,0 0 120px #FF6B0055;}
+  50%{text-shadow:0 0 8px #FFD700,0 0 25px #FF8C00,0 0 50px #FF6B0055;}
+  75%{text-shadow:0 0 18px #fff,0 0 40px #FFD700,0 0 75px #FF8C0099;}
+}
+@keyframes rank1Row{
+  0%,100%{background:linear-gradient(90deg,#16100200,#211500,#1a1000,#211500,#16100200);border-left-color:#FFD70066;}
+  50%{background:linear-gradient(90deg,#221800,#301e00,#261500,#301e00,#221800);border-left-color:#FFD700;}
+}
+@keyframes top1Glow{0%,100%{color:#FFD700;text-shadow:0 0 10px #FFD700,0 0 25px #FF8C00aa;letter-spacing:.5px;}50%{color:#fff;text-shadow:0 0 18px #FFD700,0 0 40px #FFB000cc;letter-spacing:1px;}}
+@keyframes top2Glow{0%,100%{color:#c0c8e0;text-shadow:0 0 8px #8899bb66;}50%{color:#e8f0ff;text-shadow:0 0 14px #aabbd0;}}
+@keyframes top3Glow{0%,100%{color:#cd9d6a;text-shadow:0 0 6px #b8743055;}50%{color:#e8b880;text-shadow:0 0 12px #cc8844;}}
+@keyframes completedPulse{0%,100%{box-shadow:0 0 20px #00C9A733,0 0 50px #00C9A711}50%{box-shadow:0 0 40px #00C9A755,0 0 80px #00C9A722}}
+
+body::before,body::after{
+  content:'';position:fixed;top:-40%;width:35%;height:120%;
+  border-radius:50%;pointer-events:none;z-index:0;
+}
+body::before{left:-10%;background:radial-gradient(ellipse,#1A56DB 0%,transparent 65%);animation:spotL 6s ease-in-out infinite;}
+body::after{right:-10%;background:radial-gradient(ellipse,#FF6B00 0%,transparent 65%);animation:spotR 7s ease-in-out infinite 1s;}
+
+.scanbar{position:absolute;left:0;right:0;height:5px;background:linear-gradient(transparent,#1A56DB44,transparent);animation:scan 7s linear infinite;pointer-events:none;z-index:10;}
+.scanbar2{position:absolute;left:0;right:0;height:3px;background:linear-gradient(transparent,#FF6B0033,transparent);animation:scan 7s linear infinite 3.5s;pointer-events:none;z-index:10;}
+.dash{position:relative;max-width:1260px;margin:0 auto;background:linear-gradient(180deg,#030918 0%,#020810 60%,#030912 100%);border:1px solid #1A56DB33;overflow:hidden;z-index:1;animation:pulse 5s ease-in-out infinite;}
+.layer{position:relative;z-index:2;}
+#fwCanvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;}
+
+.hdr{
+  background:linear-gradient(135deg,#040e2e 0%,#071540 40%,#060e2a 100%);
+  border-bottom:4px solid transparent;padding:14px 22px;
+  display:grid;grid-template-columns:190px 1fr 220px;align-items:center;gap:16px;
+  position:relative;overflow:hidden;
+}
+.hdr::after{content:'';position:absolute;bottom:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#0033A0,#1A56DB,#FF6B00,#FF8C00,#FF6B00,#1A56DB,#0033A0);background-size:300% 100%;animation:stripe 2.5s linear infinite;}
+.hdr::before{content:'';position:absolute;top:0;right:0;width:45%;height:100%;background:linear-gradient(135deg,transparent 30%,#FF6B0008 50%,transparent 70%);pointer-events:none;}
+.hdr-logo{display:flex;flex-direction:column;align-items:flex-start;gap:6px;position:relative;z-index:1;}
+.hdr-logo img{max-width:155px;max-height:52px;object-fit:contain;filter:brightness(1.15);}
+.hdr-logo-sub{font-size:8px;letter-spacing:3px;color:#4da6ff;font-weight:800;}
+.hdr-logo-sub2{font-size:7px;letter-spacing:2px;color:#FF8C00;font-weight:700;margin-top:2px;}
+.hdr-centre{text-align:center;position:relative;z-index:1;}
+.reg-tag{font-size:10px;letter-spacing:6px;color:#FF8C00;font-weight:900;text-shadow:0 0 15px #FF6B0099;}
+.main-title{font-size:52px;letter-spacing:3px;line-height:1;font-weight:900;text-transform:uppercase;}
+.sub-title{font-size:12px;letter-spacing:5px;color:#00C9A7;font-weight:900;margin-top:6px;text-shadow:0 0 12px #00C9A755;text-transform:uppercase;}
+.main-title span{background:linear-gradient(90deg,#FF6B00,#FFB000,#fff,#FFB000,#FF6B00);background-size:300% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmer 3s linear infinite;}
+.hdr-date{font-size:9px;letter-spacing:2px;color:#5577aa;margin-top:4px;font-weight:600;}
+.contest-block{text-align:center;border-left:1px solid #1A56DB22;padding:0 10px;position:relative;z-index:1;}
+.contest-eye{font-size:9px;letter-spacing:4px;color:#00C9A7;font-weight:900;text-shadow:0 0 12px #00C9A777;}
+.contest-done{font-size:18px;letter-spacing:2px;font-weight:900;color:#FFD700;text-shadow:0 0 15px #FFD70077;margin:6px 0;}
+.contest-period{font-size:9px;letter-spacing:2px;color:#FF8C00;font-weight:800;border:1px solid #FF8C0044;padding:5px 8px;border-radius:3px;margin-top:6px;}
+
+.completed-banner{
+  margin:0;padding:12px 18px;
+  background:linear-gradient(135deg,#001a0a,#003318);
+  border-top:1px solid #00C9A722;border-bottom:1px solid #00C9A722;
+  text-align:center;animation:completedPulse 2s ease-in-out infinite;
+  box-shadow:0 0 20px #00C9A711;position:relative;overflow:hidden;
+}
+.completed-banner::before{content:'';position:absolute;top:0;left:-100%;width:200%;height:100%;background:linear-gradient(90deg,transparent,#00C9A711,transparent);animation:stripe 3s linear infinite;}
+.cb-main{font-size:16px;font-weight:900;letter-spacing:4px;color:#00C9A7;text-shadow:0 0 15px #00C9A777;}
+.cb-sub{font-size:10px;letter-spacing:2px;color:#00C9A799;font-weight:600;margin-top:3px;}
+
+.ticker{background:linear-gradient(90deg,#0033A0,#1A56DB,#0044CC,#1A56DB,#0033A0);background-size:300% 100%;animation:stripe 3s linear infinite;overflow:hidden;white-space:nowrap;padding:6px 0;border-top:1px solid #1A56DB44;border-bottom:1px solid #1A56DB44;}
+.ticker-inner{display:inline-block;animation:ticker 30s linear infinite;}
+.tick-item{font-size:12px;letter-spacing:2px;color:#fff;padding:0 50px;font-weight:900;text-shadow:0 0 8px rgba(255,255,255,.3);}
+.tick-divider{font-size:16px;color:#FF8C00;padding:0 8px;font-weight:900;text-shadow:0 0 8px #FF6B0088;}
+
+.pan-strip{background:linear-gradient(90deg,#040e28,#060f30,#040e28);border-bottom:2px solid #1A56DB22;}
+.pan-hdr{padding:7px 14px;display:flex;align-items:center;gap:8px;border-bottom:1px solid #1A56DB22;background:linear-gradient(90deg,#050e28,#071540,#050e28);}
+.pan-lbl{font-size:11px;letter-spacing:5px;color:#4da6ff;font-weight:900;text-shadow:0 0 12px #1A56DB77;}
+.pan-sub{font-size:9px;letter-spacing:2px;color:#3a6090;font-weight:600;}
+.pan-stats{display:grid;grid-template-columns:repeat(3,1fr);}
+.ps{padding:9px 14px;border-right:1px solid #1A56DB22;}
+.ps:last-child{border-right:none;}
+.ps-tag{font-size:8px;padding:2px 6px;border-radius:2px;font-weight:900;letter-spacing:1px;display:inline-block;margin-bottom:4px;}
+.mtag{background:#1A56DB18;color:#4da6ff;border:1px solid #1A56DB40;}
+.ps-num{font-size:32px;line-height:1;font-weight:900;}
+.ps-lbl{font-size:8px;letter-spacing:2px;color:#3a6090;font-weight:700;}
+
+.reg-stats{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid #1A56DB22;}
+.rstat{padding:10px 14px;border-right:1px solid #1A56DB22;position:relative;background:#030c1e;}
+.rstat:last-child{border-right:none;}
+.stag{position:absolute;top:7px;right:8px;font-size:8px;padding:2px 6px;border-radius:2px;font-weight:900;letter-spacing:1px;}
+.ytag{background:#FF6B0018;color:#FF8C00;border:1px solid #FF6B0040;}
+.slbl{font-size:8px;letter-spacing:3px;font-weight:700;}
+.snum{font-size:34px;line-height:1.1;font-weight:900;}
+.ssub{font-size:9px;color:#3a6090;font-weight:600;margin-top:2px;}
+
+.controls{display:flex;gap:10px;padding:9px 14px;background:#030c1e;border-bottom:1px solid #1A56DB22;flex-wrap:wrap;align-items:center;}
+.search-wrap{flex:1;min-width:160px;position:relative;}
+.search-wrap input{width:100%;background:#060f28;border:1px solid #1A56DB33;color:#cce0ff;padding:7px 10px 7px 32px;border-radius:3px;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:600;letter-spacing:1px;outline:none;transition:.2s;}
+.search-wrap input:focus{border-color:#FF6B00;box-shadow:0 0 0 2px #FF6B0022;}
+.search-wrap input::placeholder{color:#2a4a6a;}
+.si{position:absolute;left:9px;top:50%;transform:translateY(-50%);color:#2a4a6a;font-size:12px;}
+.fw{display:flex;gap:7px;align-items:center;}
+.fl{font-size:9px;letter-spacing:2px;color:#4477aa;font-weight:700;}
+.fsel{background:#060f28;border:1px solid #1A56DB33;color:#cce0ff;padding:7px 9px;border-radius:3px;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:600;outline:none;cursor:pointer;}
+.live-badge{background:#00C9A718;border:1px solid #00C9A755;color:#00C9A7;font-size:9px;letter-spacing:2px;padding:5px 10px;border-radius:2px;font-weight:900;font-family:'Montserrat',sans-serif;}
+
+.sec-hdr{padding:10px 14px;display:flex;align-items:center;gap:8px;border-bottom:1px solid #1A56DB22;}
+.sec-hdr.sm-hdr{background:linear-gradient(90deg,#030d28,#051540);border-top:3px solid #1A56DB;}
+.sec-hdr.asm-hdr{background:linear-gradient(90deg,#100420,#1a0830);border-top:3px solid #FF6B00;}
+.sec-lbl{font-size:15px;letter-spacing:5px;font-weight:900;}
+.sm-hdr .sec-lbl{color:#4da6ff;text-shadow:0 0 15px #1A56DB77;}
+.asm-hdr .sec-lbl{color:#FF8C00;text-shadow:0 0 15px #FF6B0077;}
+.sec-sub{font-size:9px;letter-spacing:2px;color:#4a6a8a;font-weight:600;}
+.role-pill{font-size:8px;padding:3px 9px;border-radius:2px;font-weight:900;letter-spacing:1px;margin-left:auto;}
+.pill-sm{background:#1A56DB22;color:#4da6ff;border:1px solid #1A56DB55;}
+.pill-asm{background:#FF6B0022;color:#FF8C00;border:1px solid #FF6B0055;}
+
+.twocol{display:grid;grid-template-columns:1fr 1fr;}
+.colL{border-right:1px solid #1A56DB18;}
+.col-hdr{padding:7px 12px;background:#040d22;border-bottom:1px solid #1A56DB18;display:flex;align-items:center;}
+.col-title{font-size:10px;letter-spacing:3px;color:#3a6090;font-weight:800;text-transform:uppercase;}
+.leg{display:flex;align-items:center;padding:5px 12px;border-bottom:1px solid #0d1c2e;gap:4px;background:#040d22;}
+.lg-pos{width:28px;font-size:8px;color:#3a6090;font-weight:800;letter-spacing:1px;}
+.lg-name{flex:1;font-size:8px;color:#3a6090;letter-spacing:1px;font-weight:800;}
+.lg-abc{width:36px;font-size:8px;color:#3a6090;text-align:center;font-weight:800;}
+.lg-dis{width:36px;font-size:8px;color:#3a6090;text-align:right;font-weight:800;}
+.lg-at{width:52px;font-size:8px;color:#3a6090;text-align:right;font-weight:800;letter-spacing:.5px;}
+.mrow{display:flex;align-items:center;padding:7px 12px;border-bottom:1px solid #0a1428;gap:4px;background:#030c1e;}
+.mrow:hover{background:#060f28;}
+.rpos{width:28px;font-size:13px;color:#3a6090;flex-shrink:0;font-weight:700;text-align:center;}
+.rname{flex:1;font-size:13px;color:#c8deff;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;}
+.rabc{font-size:22px;width:36px;text-align:center;flex-shrink:0;font-weight:900;}
+.rdis{font-size:11px;color:#3a6090;width:36px;text-align:right;flex-shrink:0;font-weight:600;}
+.rat{font-size:12px;width:52px;text-align:right;flex-shrink:0;font-weight:900;}
+.frow{display:flex;align-items:center;padding:7px 12px;border-bottom:1px solid #0a1428;gap:4px;background:#030c1e;}
+.frow:hover{background:#060f28;}
+.frabc{font-size:22px;width:36px;text-align:center;flex-shrink:0;font-weight:900;color:#FF8C00;}
+.frdis{font-size:11px;color:#3a6090;width:36px;text-align:right;flex-shrink:0;font-weight:600;}
+.frat{font-size:12px;width:52px;text-align:right;flex-shrink:0;font-weight:900;}
+.fempty{padding:24px;text-align:center;color:#2a4a6a;font-size:10px;font-weight:600;letter-spacing:2px;}
+
+.mvp-row{animation:mvpRow 1.4s ease-in-out infinite !important;border-left:3px solid #FFD700 !important;}
+.mvp-name{animation:mvpName 1.4s ease-in-out infinite !important;font-weight:900 !important;font-size:14px !important;}
+.top1-name{animation:top1Glow 1.4s ease-in-out infinite;font-weight:900 !important;font-size:14px !important;}
+.top2-name{animation:top2Glow 1.8s ease-in-out infinite;font-weight:900 !important;}
+.top3-name{animation:top3Glow 2.2s ease-in-out infinite;font-weight:800 !important;}
+.top1-row{background:linear-gradient(90deg,#16100200,#211500,#1a1000,#211500,#16100200) !important;border-left:2px solid #FFD70066 !important;}
+.top1-rank{animation:rank1Blink .8s ease-in-out infinite, rank1Spark 1.6s ease-in-out infinite !important;font-weight:900 !important;font-size:14px !important;color:#FFD700;}
+.top1-rank-row{animation:rank1Row 1.4s ease-in-out infinite !important;border-left:3px solid #FFD700 !important;opacity:1 !important;}
+.top2-row{background:linear-gradient(90deg,#08101e00,#0d1830,#0a1428,#0d1830,#08101e00) !important;border-left:2px solid #6688aa44 !important;}
+.top3-row{background:linear-gradient(90deg,#12080000,#1c0f00,#160c00,#1c0f00,#12080000) !important;border-left:2px solid #9966443a !important;}
+
+.page-nav{display:flex;gap:5px;padding:7px 12px;background:#030c1e;border-bottom:1px solid #0a1428;align-items:center;flex-wrap:wrap;}
+.pg-btn{background:#060f28;border:1px solid #1A56DB33;color:#3a6090;padding:4px 10px;border-radius:2px;font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:1px;cursor:pointer;transition:.2s;}
+.pg-btn:hover{border-color:#FF6B00;color:#FF8C00;}
+.pg-btn.active{background:#FF6B0022;border-color:#FF6B00;color:#FF8C00;}
+.pg-lbl{font-size:8px;letter-spacing:2px;color:#2a4a6a;font-weight:700;margin-right:5px;}
+.pg-info{font-size:8px;color:#2a4060;margin-left:8px;font-weight:600;}
+
+.contest-final-box{
+  background:linear-gradient(135deg,#040e20,#080e28);
+  padding:16px 20px;
+  border-top:1px solid #1A56DB22;
+  display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;
+  position:relative;overflow:hidden;
+}
+.contest-final-box::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#0033A0,#1A56DB,#FF6B00,#FF8C00,#FF6B00,#1A56DB,#0033A0);background-size:300% 100%;animation:stripe 2.5s linear infinite;}
+.cfb-card{background:linear-gradient(135deg,#050d1e,#060f24);border:1px solid #1A56DB22;border-radius:4px;padding:12px;text-align:center;}
+.cfb-label{font-size:8px;letter-spacing:3px;color:#3a6090;font-weight:800;margin-bottom:6px;}
+.cfb-value{font-size:28px;font-weight:900;line-height:1;}
+.cfb-sub{font-size:8px;letter-spacing:1px;color:#3a6090;font-weight:600;margin-top:4px;}
+
+.fomo{background:linear-gradient(135deg,#04091e,#070e28);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;position:relative;overflow:hidden;}
+.fomo::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#0033A0,#1A56DB,#FF6B00,#FF8C00,#FF6B00,#1A56DB,#0033A0);background-size:300% 100%;animation:stripe 2.5s linear infinite;}
+.fomo::after{content:'\1F3C6';position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:60px;opacity:.04;pointer-events:none;}
+.fhl{font-size:26px;letter-spacing:3px;color:#FF8C00;line-height:1.1;font-weight:900;text-shadow:0 0 20px #FF6B0055;}
+.fsub{font-size:9px;letter-spacing:2px;color:#3a6090;font-weight:600;margin-top:3px;}
+.fmid{text-align:center;flex:1;}
+.fend{text-align:right;}
+
+@media(max-width:900px){
+  .hdr{grid-template-columns:1fr;text-align:center;gap:8px;}
+  .hdr-logo{align-items:center;}
+  .twocol{grid-template-columns:1fr;}
+  .colL{border-right:none;border-bottom:1px solid #1A56DB18;}
+  .reg-stats{grid-template-columns:1fr 1fr;}
+  .fomo{flex-direction:column;text-align:center;}
+  .controls{flex-direction:column;}
+  .contest-final-box{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+<canvas id="fwCanvas"></canvas>
+<div class="dash">
+<div class="scanbar"></div><div class="scanbar2"></div>
+<div class="layer">
+<div class="hdr">
+<canvas id="sparks" style="position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.5"></canvas>
+  <div class="hdr-logo">
+    <img src="data:image/png;base64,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" alt="BFL" style="max-width:150px;max-height:50px;width:100%;object-fit:contain;filter:brightness(1.1);">
+    <div class="hdr-logo-sub">ABC CHAMPIONSHIP 2026</div>
+    <div class="hdr-logo-sub2">PAN INDIA CONTEST</div>
+  </div>
+  <div class="hdr-centre">
+    <div class="reg-tag">NATIONAL — PAN INDIA</div>
+    <div class="main-title"><span>ABC<br>CHAMPIONSHIP</span></div>
+    <div class="sub-title">PAN INDIA CONTEST</div>
+    <div class="hdr-date">Contest Period &middot; 1st Mar &ndash; 30th Apr 2026</div>
+  </div>
+  <div class="contest-block">
+    <div class="contest-eye">&#127942; CONTEST COMPLETED</div>
+    <div class="contest-done">&#9989; WRAPPED!</div>
+    <div class="contest-period">1st Mar &ndash; 30th Apr 2026<br>&#127881; Results Finalised</div>
+  </div>
+</div>
+
+<div class="completed-banner">
+  <div style="display:flex;align-items:center;justify-content:center;gap:14px">
+    <span style="font-size:22px">&#127881;</span>
+    <div>
+      <div class="cb-main">&#9989; CONTEST PERIOD CONCLUDED &mdash; 30 APR 2026</div>
+      <div class="cb-sub">Thank you to every participant who gave their best. Final rankings are locked &mdash; congratulations to all winners!</div>
+    </div>
+    <span style="font-size:22px">&#127942;</span>
+  </div>
+</div>
+
+<div class="ticker"><div class="ticker-inner" id="ticker-inner"></div></div>
+
+<div class="pan-strip">
+  <div class="pan-hdr">
+    <div class="pan-lbl">&#127760; PAN INDIA PERFORMANCE (During Contest Period)</div>
+    <div class="pan-sub">Contest Period: 1st Mar &ndash; 30th Apr 2026</div>
+  </div>
+  <div class="pan-stats">
+    <div class="ps"><div class="ps-tag mtag">CONTEST</div><div class="ps-num" style="color:#c8deff">9,542</div><div class="ps-lbl">TOTAL DISBURSALS</div></div>
+    <div class="ps"><div class="ps-tag mtag">CONTEST</div><div class="ps-num" style="color:#FF8C00">1,392</div><div class="ps-lbl">ABC DONE</div></div>
+    <div class="ps"><div class="ps-tag mtag">CONTEST</div><div class="ps-num" style="color:#FF8C00">14.6%</div><div class="ps-lbl">ATTACH%</div></div>
+  </div>
+</div>
+
+<div class="reg-stats">
+  <div class="rstat"><span class="stag ytag">30 APR</span><div class="slbl" style="color:#9ab4cc">REGION DISBURSALS &mdash; 30 APR</div><div class="snum" style="color:#e8eeff">302</div><div class="ssub">46 ABC &middot; 15.2%</div></div>
+  <div class="rstat"><span class="stag mtag">CONTEST</span><div class="slbl" style="color:#9ab4cc">REGION DISBURSALS</div><div class="snum" style="color:#e8eeff">9,542</div><div class="ssub">1,392 ABC Done</div></div>
+  <div class="rstat"><span class="stag mtag">CONTEST</span><div class="slbl" style="color:#9ab4cc">REGION ATTACH%</div><div class="snum" style="color:#FF4444">14.6%</div><div class="ssub" style="color:#7a9ab8">Contest Final Result &#127942;</div></div>
+</div>
+
+<div class="controls">
+  <div class="search-wrap">
+    <span class="si">&#128269;</span>
+    <input type="text" id="srch" placeholder="SEARCH NAME..." oninput="render()">
+  </div>
+  <div class="fw">
+    <span class="fl">ROLE</span>
+    <select class="fsel" id="f-role" onchange="render()">
+      <option value="">ASM + SM</option>
+      <option value="SM">SM Only</option>
+      <option value="ASM">ASM Only</option>
+    </select>
+  </div>
+  <div class="fw">
+    <span class="fl">FILTER</span>
+    <select class="fsel" id="f-elig" onchange="render()">
+      <option value="">ALL</option>
+      <option value="eligible">&#9989; Eligible (&ge;18%)</option>
+      <option value="notyet">&#9889; Not Yet (&lt;18%)</option>
+    </select>
+  </div>
+  <span class="live-badge">&#9989; CONTEST CONCLUDED &middot; 30 APR 2026</span>
+</div>
+<div id="content"></div>
+
+<div class="contest-final-box">
+  <div class="cfb-card">
+    <div class="cfb-label">&#127942; CONTEST DURATION</div>
+    <div class="cfb-value" style="color:#4da6ff">61</div>
+    <div class="cfb-sub">DAYS &middot; 1 MAR &ndash; 30 APR 2026</div>
+  </div>
+  <div class="cfb-card">
+    <div class="cfb-label">&#128202; REGION FINAL ATTACH%</div>
+    <div class="cfb-value" style="color:#FF4444">14.6%</div>
+    <div class="cfb-sub">BASED ON CONTEST PERIOD DATA</div>
+  </div>
+  <div class="cfb-card">
+    <div class="cfb-label">&#128274; ELIGIBLE THRESHOLD</div>
+    <div class="cfb-value" style="color:#FFD700">18%</div>
+    <div class="cfb-sub">MINIMUM ATTACH% TO QUALIFY</div>
+  </div>
+</div>
+
+<div class="fomo">
+  <div>
+    <div class="fhl">&#127942; CONTEST CLOSED</div>
+    <div class="fsub">&#9989; NATIONAL — PAN INDIA &middot; 30 APR 2026 &mdash; FINAL RESULTS</div>
+  </div>
+  <div class="fmid">
+    <div style="font-size:9px;letter-spacing:3px;color:#00C9A7;font-weight:900;text-shadow:0 0 10px #00C9A755;">🏆 PAN INDIA · NATIONAL CONTEST FINAL RESULTS</div>
+    <div style="font-size:13px;letter-spacing:1px;color:#aab;display:block;margin:4px 0;">&ge;<span style="color:#FFB800">18%</span> attach = eligible for the trip</div>
+    <div style="color:#FFB800;text-shadow:0 0 20px #FFB800aa;font-size:22px;font-weight:900;letter-spacing:2px;">&#127881; WINNERS HAVE BEEN DETERMINED</div>
+    <div style="font-size:10px;letter-spacing:2px;color:#00C9A7;font-weight:800;margin-top:4px;">&#9989; FINAL RANKINGS LOCKED &mdash; CONGRATULATIONS!</div>
+  </div>
+  <div class="fend">
+    <div style="font-size:8px;letter-spacing:3px;color:#00C9A7;font-weight:900;">&#128202; REGION ATTACH%</div>
+    <div style="font-size:38px;color:#FF4444;line-height:1;font-weight:900;" id="footer-at">14.6%</div>
+  </div>
+</div>
+</div></div>
+
+<script>
+const ASM_DATA=[{"name": "Ankit Manocha","ftd_d": 12,"ftd_a": 7,"ftd_at": 0.583333,"mtd_d": 318,"mtd_a": 105,"mtd_at": 0.330189},{"name": "Sumit Mehra","ftd_d": 18,"ftd_a": 4,"ftd_at": 0.222222,"mtd_d": 415,"mtd_a": 99,"mtd_at": 0.238554},{"name": "Akash Sharma98","ftd_d": 13,"ftd_a": 1,"ftd_at": 0.076923,"mtd_d": 465,"mtd_a": 68,"mtd_at": 0.146237},{"name": "Ajit Porwal","ftd_d": 7,"ftd_a": 3,"ftd_at": 0.428571,"mtd_d": 310,"mtd_a": 59,"mtd_at": 0.190323},{"name": "Sumit Kaundilya","ftd_d": 10,"ftd_a": 2,"ftd_at": 0.2,"mtd_d": 368,"mtd_a": 47,"mtd_at": 0.127717},{"name": "Kumar Nishant","ftd_d": 6,"ftd_a": 1,"ftd_at": 0.166667,"mtd_d": 262,"mtd_a": 26,"mtd_at": 0.099237},{"name": "Vivek Agrahari1","ftd_d": 15,"ftd_a": 5,"ftd_at": 0.333333,"mtd_d": 405,"mtd_a": 150,"mtd_at": 0.37037},{"name": "Parvinder Narang","ftd_d": 11,"ftd_a": 2,"ftd_at": 0.181818,"mtd_d": 415,"mtd_a": 107,"mtd_at": 0.257831},{"name": "Amit Shukla5","ftd_d": 11,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 311,"mtd_a": 93,"mtd_at": 0.299035},{"name": "Abhijit Basu","ftd_d": 15,"ftd_a": 1,"ftd_at": 0.066667,"mtd_d": 386,"mtd_a": 81,"mtd_at": 0.209845},{"name": "Vaibhav Balsaraf","ftd_d": 6,"ftd_a": 3,"ftd_at": 0.5,"mtd_d": 286,"mtd_a": 58,"mtd_at": 0.202797},{"name": "Alok Kumar","ftd_d": 7,"ftd_a": 1,"ftd_at": 0.142857,"mtd_d": 278,"mtd_a": 41,"mtd_at": 0.147482},{"name": "Rahul Kusundal","ftd_d": 7,"ftd_a": 1,"ftd_at": 0.142857,"mtd_d": 293,"mtd_a": 36,"mtd_at": 0.122867},{"name": "Awatansh Mishra","ftd_d": 10,"ftd_a": 2,"ftd_at": 0.2,"mtd_d": 243,"mtd_a": 34,"mtd_at": 0.139918},{"name": "Ranjeet Deo","ftd_d": 8,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 151,"mtd_a": 4,"mtd_at": 0.02649},{"name": "No Asm Mapped - Nn","ftd_d": 0,"ftd_a": 0,"ftd_at": null,"mtd_d": 4,"mtd_a": 0,"mtd_at": 0.0},{"name": "Amit Singh Mumbai","ftd_d": 0,"ftd_a": 0,"ftd_at": null,"mtd_d": 3,"mtd_a": 0,"mtd_at": 0.0},{"name": "No Asm Mapped - Mp","ftd_d": 0,"ftd_a": 0,"ftd_at": null,"mtd_d": 1,"mtd_a": 0,"mtd_at": 0.0},{"name": "Ajinkya Lad","ftd_d": 8,"ftd_a": 2,"ftd_at": 0.25,"mtd_d": 267,"mtd_a": 59,"mtd_at": 0.220974},{"name": "Gnanamurthy G","ftd_d": 7,"ftd_a": 3,"ftd_at": 0.428571,"mtd_d": 158,"mtd_a": 51,"mtd_at": 0.322785},{"name": "Palak Parmar","ftd_d": 9,"ftd_a": 2,"ftd_at": 0.222222,"mtd_d": 243,"mtd_a": 46,"mtd_at": 0.1893},{"name": "Mahesh Patel1","ftd_d": 5,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 164,"mtd_a": 45,"mtd_at": 0.27439},{"name": "Ponnusamy R","ftd_d": 7,"ftd_a": 4,"ftd_at": 0.571429,"mtd_d": 198,"mtd_a": 40,"mtd_at": 0.20202},{"name": "Arun Namboothiri","ftd_d": 8,"ftd_a": 1,"ftd_at": 0.125,"mtd_d": 243,"mtd_a": 24,"mtd_at": 0.098765},{"name": "Marularadhya Hiremath","ftd_d": 15,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 357,"mtd_a": 20,"mtd_at": 0.056022},{"name": "Deepak Gupta31","ftd_d": 5,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 358,"mtd_a": 19,"mtd_at": 0.053073},{"name": "Keyur Patel","ftd_d": 12,"ftd_a": 1,"ftd_at": 0.083333,"mtd_d": 266,"mtd_a": 18,"mtd_at": 0.067669},{"name": "Atal Diwan","ftd_d": 3,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 330,"mtd_a": 15,"mtd_at": 0.045455},{"name": "Mahesh Shinde11","ftd_d": 9,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 224,"mtd_a": 12,"mtd_at": 0.053571},{"name": "Ajay Kumar","ftd_d": 9,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 313,"mtd_a": 8,"mtd_at": 0.025559},{"name": "Palakurthi Praveen","ftd_d": 12,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 346,"mtd_a": 7,"mtd_at": 0.020231},{"name": "Rahul Dua","ftd_d": 6,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 217,"mtd_a": 5,"mtd_at": 0.023041},{"name": "Mohan M","ftd_d": 14,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 333,"mtd_a": 5,"mtd_at": 0.015015},{"name": "Jithesh R","ftd_d": 8,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 226,"mtd_a": 4,"mtd_at": 0.017699},{"name": "John Kennedy","ftd_d": 8,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 316,"mtd_a": 4,"mtd_at": 0.012658},{"name": "No Asm Mapped - Bp","ftd_d": 0,"ftd_a": 0,"ftd_at": null,"mtd_d": 1,"mtd_a": 1,"mtd_at": 1.0},{"name": "No Asm Mapped - Pb","ftd_d": 0,"ftd_a": 0,"ftd_at": null,"mtd_d": 63,"mtd_a": 1,"mtd_at": 0.015873},{"name": "No Asm Mapped - Aj","ftd_d": 0,"ftd_a": 0,"ftd_at": null,"mtd_d": 1,"mtd_a": 0,"mtd_at": 0.0}];
+const SM_DATA=[{"name": "Subham Singh","ftd_d": 1,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 96,"mtd_a": 42,"mtd_at": 0.4375},{"name": "Vimal Kumar","ftd_d": 3,"ftd_a": 2,"ftd_at": 0.666667,"mtd_d": 98,"mtd_a": 39,"mtd_at": 0.397959},{"name": "RAHUL SHARMA98","ftd_d": 5,"ftd_a": 3,"ftd_at": 0.6,"mtd_d": 93,"mtd_a": 38,"mtd_at": 0.408602},{"name": "Kaleem Khan","ftd_d": 0,"ftd_a": 0,"ftd_at": null,"mtd_d": 71,"mtd_a": 29,"mtd_at": 0.408451},{"name": "Shubham Jha","ftd_d": 6,"ftd_a": 2,"ftd_at": 0.333333,"mtd_d": 79,"mtd_a": 27,"mtd_at": 0.341772},{"name": "Rahul Gupta","ftd_d": 2,"ftd_a": 2,"ftd_at": 1.0,"mtd_d": 89,"mtd_a": 26,"mtd_at": 0.292135},{"name": "Ankush Kumar","ftd_d": 3,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 92,"mtd_a": 26,"mtd_at": 0.282609},{"name": "Lokendra Singh","ftd_d": 1,"ftd_a": 1,"ftd_at": 1.0,"mtd_d": 77,"mtd_a": 25,"mtd_at": 0.324675},{"name": "Sagar sagar","ftd_d": 4,"ftd_a": 3,"ftd_at": 0.75,"mtd_d": 79,"mtd_a": 23,"mtd_at": 0.291139},{"name": "Rohit Jha","ftd_d": 0,"ftd_a": 0,"ftd_at": null,"mtd_d": 71,"mtd_a": 20,"mtd_at": 0.28169},{"name": "Hitesh Sharma","ftd_d": 1,"ftd_a": 1,"ftd_at": 1.0,"mtd_d": 67,"mtd_a": 17,"mtd_at": 0.253731},{"name": "Sanjay Kumar72","ftd_d": 3,"ftd_a": 1,"ftd_at": 0.333333,"mtd_d": 70,"mtd_a": 17,"mtd_at": 0.242857},{"name": "Govind Govind","ftd_d": 3,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 91,"mtd_a": 12,"mtd_at": 0.131868},{"name": "Ravinder Kumar","ftd_d": 3,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 62,"mtd_a": 11,"mtd_at": 0.177419},{"name": "Hitik Kohli","ftd_d": 2,"ftd_a": 1,"ftd_at": 0.5,"mtd_d": 99,"mtd_a": 11,"mtd_at": 0.111111},{"name": "Purushottam Sharma","ftd_d": 3,"ftd_a": 1,"ftd_at": 0.333333,"mtd_d": 78,"mtd_a": 9,"mtd_at": 0.115385},{"name": "Ghasi Ram","ftd_d": 2,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 88,"mtd_a": 8,"mtd_at": 0.090909},{"name": "Ravi Chauhan","ftd_d": 2,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 88,"mtd_a": 8,"mtd_at": 0.090909},{"name": "Subhash Pal","ftd_d": 2,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 64,"mtd_a": 6,"mtd_at": 0.09375},{"name": "Vikas Thapar","ftd_d": 1,"ftd_a": 1,"ftd_at": 1.0,"mtd_d": 35,"mtd_a": 4,"mtd_at": 0.114286},{"name": "Bhupesh Sohal","ftd_d": 3,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 100,"mtd_a": 2,"mtd_at": 0.02},{"name": "Dheeraj Gautam","ftd_d": 1,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 105,"mtd_a": 2,"mtd_at": 0.019048},{"name": "Paras Kumar5","ftd_d": 2,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 47,"mtd_a": 1,"mtd_at": 0.021277},{"name": "Asim Raza","ftd_d": 6,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 74,"mtd_a": 1,"mtd_at": 0.013514},{"name": "Chetan Sharma","ftd_d": 0,"ftd_a": 0,"ftd_at": null,"mtd_d": 79,"mtd_a": 0,"mtd_at": 0.0},{"name": "Balawan Singh","ftd_d": 3,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 55,"mtd_a": 0,"mtd_at": 0.0},{"name": "Ashish Yadav","ftd_d": 2,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 48,"mtd_a": 0,"mtd_at": 0.0},{"name": "Pankaj Pankaj56","ftd_d": 2,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 43,"mtd_a": 0,"mtd_at": 0.0},{"name": "Manish Pawar","ftd_d": 3,"ftd_a": 3,"ftd_at": 1.0,"mtd_d": 86,"mtd_a": 52,"mtd_at": 0.604651},{"name": "Vishal Yadav","ftd_d": 2,"ftd_a": 1,"ftd_at": 0.5,"mtd_d": 89,"mtd_a": 50,"mtd_at": 0.561798},{"name": "Rishabh Hardia","ftd_d": 2,"ftd_a": 1,"ftd_at": 0.5,"mtd_d": 87,"mtd_a": 49,"mtd_at": 0.563218},{"name": "Sushpal Sushpal","ftd_d": 0,"ftd_a": 0,"ftd_at": null,"mtd_d": 76,"mtd_a": 42,"mtd_at": 0.552632},{"name": "Reetesh Mishra","ftd_d": 5,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 97,"mtd_a": 36,"mtd_at": 0.371134},{"name": "Chandraprakash C","ftd_d": 5,"ftd_a": 2,"ftd_at": 0.4,"mtd_d": 90,"mtd_a": 33,"mtd_at": 0.366667},{"name": "Utkarsh Singh","ftd_d": 3,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 136,"mtd_a": 31,"mtd_at": 0.227941},{"name": "Aakash Yadav10","ftd_d": 2,"ftd_a": 1,"ftd_at": 0.5,"mtd_d": 106,"mtd_a": 29,"mtd_at": 0.273585},{"name": "Vivek Raj8","ftd_d": 3,"ftd_a": 1,"ftd_at": 0.333333,"mtd_d": 43,"mtd_a": 27,"mtd_at": 0.627907},{"name": "PRADEEP JAISWAL","ftd_d": 3,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 78,"mtd_a": 26,"mtd_at": 0.333333},{"name": "Rajib Paul","ftd_d": 5,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 84,"mtd_a": 24,"mtd_at": 0.285714},{"name": "Prashant Pakhare","ftd_d": 2,"ftd_a": 1,"ftd_at": 0.5,"mtd_d": 127,"mtd_a": 24,"mtd_at": 0.188976},{"name": "Niraj Ray","ftd_d": 2,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 66,"mtd_a": 22,"mtd_at": 0.333333},{"name": "Sumantra Dwivedi","ftd_d": 2,"ftd_a": 1,"ftd_at": 0.5,"mtd_d": 50,"mtd_a": 20,"mtd_at": 0.4},{"name": "Ashish Nikhade","ftd_d": 4,"ftd_a": 2,"ftd_at": 0.5,"mtd_d": 68,"mtd_a": 16,"mtd_at": 0.235294},{"name": "Mohit Nigoskar","ftd_d": 3,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 84,"mtd_a": 16,"mtd_at": 0.190476},{"name": "Anirban Chowdhury","ftd_d": 3,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 88,"mtd_a": 15,"mtd_at": 0.170455},{"name": "Saurabh Adekar","ftd_d": 1,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 30,"mtd_a": 11,"mtd_at": 0.366667},{"name": "Anindya Bhattacharya","ftd_d": 1,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 44,"mtd_a": 11,"mtd_at": 0.25},{"name": "Dhirajkumar Shrivas","ftd_d": 3,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 61,"mtd_a": 11,"mtd_at": 0.180328},{"name": "Anish Agrawal","ftd_d": 1,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 76,"mtd_a": 11,"mtd_at": 0.144737},{"name": "Vishal Kumar98","ftd_d": 1,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 67,"mtd_a": 10,"mtd_at": 0.149254},{"name": "Jaydeep Halder","ftd_d": 0,"ftd_a": 0,"ftd_at": null,"mtd_d": 39,"mtd_a": 5,"mtd_at": 0.128205},{"name": "Shatruhan Sahu","ftd_d": 2,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 81,"mtd_a": 5,"mtd_at": 0.061728},{"name": "Chintu Baruah","ftd_d": 4,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 52,"mtd_a": 4,"mtd_at": 0.076923},{"name": "Atiq Jaweed","ftd_d": 4,"ftd_a": 1,"ftd_at": 0.25,"mtd_d": 64,"mtd_a": 4,"mtd_at": 0.0625},{"name": "Akash Patil14","ftd_d": 0,"ftd_a": 0,"ftd_at": null,"mtd_d": 30,"mtd_a": 3,"mtd_at": 0.1},{"name": "Ravindra Kumar4","ftd_d": 4,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 63,"mtd_a": 3,"mtd_at": 0.047619},{"name": "Raghvendra Jha1","ftd_d": 1,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 33,"mtd_a": 2,"mtd_at": 0.060606},{"name": "Arun Mishra5","ftd_d": 2,"ftd_a": 1,"ftd_at": 0.5,"mtd_d": 38,"mtd_a": 2,"mtd_at": 0.052632},{"name": "Gaurav Dhaytonde","ftd_d": 1,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 52,"mtd_a": 2,"mtd_at": 0.038462},{"name": "Amit Mishra28","ftd_d": 3,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 62,"mtd_a": 2,"mtd_at": 0.032258},{"name": "Kumar Akash","ftd_d": 1,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 74,"mtd_a": 2,"mtd_at": 0.027027},{"name": "Saurabh Singh","ftd_d": 1,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 74,"mtd_a": 2,"mtd_at": 0.027027},{"name": "NO SM Mapped - NN","ftd_d": 0,"ftd_a": 0,"ftd_at": null,"mtd_d": 5,"mtd_a": 1,"mtd_at": 0.2},{"name": "Shubham Deshmukh","ftd_d": 2,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 63,"mtd_a": 1,"mtd_at": 0.015873},{"name": "Dalvi Balu","ftd_d": 2,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 75,"mtd_a": 1,"mtd_at": 0.013333},{"name": "Sanket Wani","ftd_d": 0,"ftd_a": 0,"ftd_at": null,"mtd_d": 55,"mtd_a": 0,"mtd_at": 0.0},{"name": "Samar Kalita","ftd_d": 1,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 41,"mtd_a": 0,"mtd_at": 0.0},{"name": "Saurabh More3","ftd_d": 1,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 36,"mtd_a": 0,"mtd_at": 0.0},{"name": "Swadhina Dalai","ftd_d": 2,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 28,"mtd_a": 0,"mtd_at": 0.0},{"name": "Aakash Agarwal2","ftd_d": 1,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 30,"mtd_a": 0,"mtd_at": 0.0},{"name": "NO SM Mapped - RK","ftd_d": 0,"ftd_a": 0,"ftd_at": null,"mtd_d": 17,"mtd_a": 0,"mtd_at": 0.0},{"name": "Ashish Kumar188","ftd_d": 1,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 20,"mtd_a": 0,"mtd_at": 0.0},{"name": "Pranit Pawar1","ftd_d": 1,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 8,"mtd_a": 0,"mtd_at": 0.0},{"name": "NO SM Mapped - MP","ftd_d": 0,"ftd_a": 0,"ftd_at": null,"mtd_d": 1,"mtd_a": 0,"mtd_at": 0.0},{"name": "AKASH VAINGADE3","ftd_d": 0,"ftd_a": 0,"ftd_at": null,"mtd_d": 2,"mtd_a": 0,"mtd_at": 0.0},{"name": "NO SM Mapped - AK","ftd_d": 0,"ftd_a": 0,"ftd_at": null,"mtd_d": 1,"mtd_a": 0,"mtd_at": 0.0},{"name": "NO SM Mapped - AB","ftd_d": 0,"ftd_a": 0,"ftd_at": null,"mtd_d": 1,"mtd_a": 0,"mtd_at": 0.0},{"name": "Ramadas Kumbhar","ftd_d": 0,"ftd_a": 0,"ftd_at": null,"mtd_d": 1,"mtd_a": 0,"mtd_at": 0.0},{"name": "Ameetkumar Verma","ftd_d": 3,"ftd_a": 1,"ftd_at": 0.333333,"mtd_d": 100,"mtd_a": 41,"mtd_at": 0.41},{"name": "Vipul Parmar","ftd_d": 0,"ftd_a": 0,"ftd_at": null,"mtd_d": 53,"mtd_a": 26,"mtd_at": 0.490566},{"name": "Neerajkumar Shukla","ftd_d": 2,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 70,"mtd_a": 20,"mtd_at": 0.285714},{"name": "Devangsinh Chauhan","ftd_d": 2,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 45,"mtd_a": 18,"mtd_at": 0.4},{"name": "Kunal Sasane","ftd_d": 4,"ftd_a": 2,"ftd_at": 0.5,"mtd_d": 61,"mtd_a": 18,"mtd_at": 0.295082},{"name": "Punith S","ftd_d": 4,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 97,"mtd_a": 18,"mtd_at": 0.185567},{"name": "Vinod Yadav","ftd_d": 1,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 81,"mtd_a": 15,"mtd_at": 0.185185},{"name": "Sivaraj Rajendiran","ftd_d": 4,"ftd_a": 4,"ftd_at": 1.0,"mtd_d": 24,"mtd_a": 14,"mtd_at": 0.583333},{"name": "BINEESH P","ftd_d": 4,"ftd_a": 1,"ftd_at": 0.25,"mtd_d": 74,"mtd_a": 14,"mtd_at": 0.189189},{"name": "Vinothbabu V","ftd_d": 2,"ftd_a": 1,"ftd_at": 0.5,"mtd_d": 30,"mtd_a": 13,"mtd_at": 0.433333},{"name": "Vignesh Vignesh40","ftd_d": 0,"ftd_a": 0,"ftd_at": null,"mtd_d": 31,"mtd_a": 13,"mtd_at": 0.419355},{"name": "Vignesh Vignesh42","ftd_d": 1,"ftd_a": 1,"ftd_at": 1.0,"mtd_d": 40,"mtd_a": 12,"mtd_at": 0.3},{"name": "Ashokkumar A","ftd_d": 2,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 75,"mtd_a": 11,"mtd_at": 0.146667},{"name": "Manish Bhardwaj3","ftd_d": 4,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 122,"mtd_a": 11,"mtd_at": 0.090164},{"name": "Mohan M15","ftd_d": 2,"ftd_a": 1,"ftd_at": 0.5,"mtd_d": 29,"mtd_a": 8,"mtd_at": 0.275862},{"name": "Rahul Passi","ftd_d": 1,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 34,"mtd_a": 7,"mtd_at": 0.205882},{"name": "Kevinkumar Patel","ftd_d": 5,"ftd_a": 1,"ftd_at": 0.2,"mtd_d": 53,"mtd_a": 7,"mtd_at": 0.132075},{"name": "Midhun K","ftd_d": 1,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 61,"mtd_a": 7,"mtd_at": 0.114754},{"name": "Muniwala mihir M","ftd_d": 1,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 82,"mtd_a": 7,"mtd_at": 0.085366},{"name": "Kalaiselvan K1","ftd_d": 1,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 36,"mtd_a": 6,"mtd_at": 0.166667},{"name": "Shubham Mahadik5","ftd_d": 1,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 67,"mtd_a": 6,"mtd_at": 0.089552},{"name": "Sagar Arora","ftd_d": 1,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 25,"mtd_a": 5,"mtd_at": 0.2},{"name": "Prabakaran Kumar","ftd_d": 2,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 28,"mtd_a": 5,"mtd_at": 0.178571},{"name": "Sumit More4","ftd_d": 1,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 50,"mtd_a": 5,"mtd_at": 0.1},{"name": "Vikas Sharma","ftd_d": 0,"ftd_a": 0,"ftd_at": null,"mtd_d": 69,"mtd_a": 5,"mtd_at": 0.072464},{"name": "Raju Mishra","ftd_d": 1,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 83,"mtd_a": 5,"mtd_at": 0.060241},{"name": "Elayasooryan K","ftd_d": 0,"ftd_a": 0,"ftd_at": null,"mtd_d": 16,"mtd_a": 4,"mtd_at": 0.25},{"name": "Vinay Gupta3","ftd_d": 2,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 49,"mtd_a": 4,"mtd_at": 0.081633},{"name": "Sanne Gowda","ftd_d": 5,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 104,"mtd_a": 4,"mtd_at": 0.038462},{"name": "Ronak Gheewala","ftd_d": 6,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 106,"mtd_a": 4,"mtd_at": 0.037736},{"name": "Mamidala Stalin","ftd_d": 6,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 119,"mtd_a": 4,"mtd_at": 0.033613},{"name": "Pritesh Kotak","ftd_d": 2,"ftd_a": 1,"ftd_at": 0.5,"mtd_d": 40,"mtd_a": 3,"mtd_at": 0.075},{"name": "P Ilayaraja","ftd_d": 0,"ftd_a": 0,"ftd_at": null,"mtd_d": 43,"mtd_a": 3,"mtd_at": 0.069767},{"name": "Kailash Joshi","ftd_d": 3,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 57,"mtd_a": 3,"mtd_at": 0.052632},{"name": "Sumithlal Sumithlal","ftd_d": 2,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 59,"mtd_a": 3,"mtd_at": 0.050847},{"name": "ASHOK TIWARI","ftd_d": 1,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 64,"mtd_a": 3,"mtd_at": 0.046875},{"name": "NO SM Mapped - PR","ftd_d": 0,"ftd_a": 0,"ftd_at": null,"mtd_d": 4,"mtd_a": 2,"mtd_at": 0.5},{"name": "Dharmendra Shukla1","ftd_d": 3,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 34,"mtd_a": 2,"mtd_at": 0.058824},{"name": "Akash R16","ftd_d": 3,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 36,"mtd_a": 2,"mtd_at": 0.055556},{"name": "Santosh Lingampalli","ftd_d": 1,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 47,"mtd_a": 2,"mtd_at": 0.042553},{"name": "Kamalesh Shivgan","ftd_d": 0,"ftd_a": 0,"ftd_at": null,"mtd_d": 48,"mtd_a": 2,"mtd_at": 0.041667},{"name": "Shyam Shekhawat","ftd_d": 0,"ftd_a": 0,"ftd_at": null,"mtd_d": 50,"mtd_a": 2,"mtd_at": 0.04},{"name": "Jino E","ftd_d": 1,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 59,"mtd_a": 2,"mtd_at": 0.033898},{"name": "Pabbathi Ramesh","ftd_d": 3,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 72,"mtd_a": 2,"mtd_at": 0.027778},{"name": "Kasoju Mahesh1","ftd_d": 5,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 85,"mtd_a": 2,"mtd_at": 0.023529},{"name": "Rahulkumar Chaudhari1","ftd_d": 0,"ftd_a": 0,"ftd_at": null,"mtd_d": 4,"mtd_a": 1,"mtd_at": 0.25},{"name": "Shubh Kahar","ftd_d": 0,"ftd_a": 0,"ftd_at": null,"mtd_d": 5,"mtd_a": 1,"mtd_at": 0.2},{"name": "Shubham Kumar149","ftd_d": 0,"ftd_a": 0,"ftd_at": null,"mtd_d": 23,"mtd_a": 1,"mtd_at": 0.043478},{"name": "Yogeshkumar Rathod","ftd_d": 0,"ftd_a": 0,"ftd_at": null,"mtd_d": 28,"mtd_a": 1,"mtd_at": 0.035714},{"name": "Dennies Joseph","ftd_d": 2,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 33,"mtd_a": 1,"mtd_at": 0.030303},{"name": "Vaibhav Kadam8","ftd_d": 1,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 36,"mtd_a": 1,"mtd_at": 0.027778},{"name": "Rabari Manilal","ftd_d": 1,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 44,"mtd_a": 1,"mtd_at": 0.022727},{"name": "Priyanck Taware","ftd_d": 2,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 45,"mtd_a": 1,"mtd_at": 0.022222},{"name": "Sujith S14","ftd_d": 2,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 50,"mtd_a": 1,"mtd_at": 0.02},{"name": "Naveen S","ftd_d": 0,"ftd_a": 0,"ftd_at": null,"mtd_d": 55,"mtd_a": 1,"mtd_at": 0.018182},{"name": "Sandip Kadam","ftd_d": 2,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 63,"mtd_a": 1,"mtd_at": 0.015873},{"name": "Rakshith M1","ftd_d": 1,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 64,"mtd_a": 1,"mtd_at": 0.015625},{"name": "Janga Ranadheer","ftd_d": 2,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 74,"mtd_a": 1,"mtd_at": 0.013514},{"name": "Pardeep Pardeep10","ftd_d": 0,"ftd_a": 0,"ftd_at": null,"mtd_d": 85,"mtd_a": 0,"mtd_at": 0.0},{"name": "Harsh Pal","ftd_d": 2,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 82,"mtd_a": 0,"mtd_at": 0.0},{"name": "Nilesh Jaiswal1","ftd_d": 1,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 73,"mtd_a": 0,"mtd_at": 0.0},{"name": "Vishal R","ftd_d": 3,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 77,"mtd_a": 0,"mtd_at": 0.0},{"name": "Vijay K17","ftd_d": 3,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 78,"mtd_a": 0,"mtd_at": 0.0},{"name": "Shiva M","ftd_d": 3,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 71,"mtd_a": 0,"mtd_at": 0.0},{"name": "Shakapuram Kumar","ftd_d": 1,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 61,"mtd_a": 0,"mtd_at": 0.0},{"name": "Surender Kumar11","ftd_d": 0,"ftd_a": 0,"ftd_at": null,"mtd_d": 57,"mtd_a": 0,"mtd_at": 0.0},{"name": "Nikhil Sharma98","ftd_d": 1,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 64,"mtd_a": 0,"mtd_at": 0.0},{"name": "Bajirao Desai","ftd_d": 1,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 57,"mtd_a": 0,"mtd_at": 0.0},{"name": "Anubhav Bali","ftd_d": 1,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 65,"mtd_a": 0,"mtd_at": 0.0},{"name": "Dileep N1","ftd_d": 3,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 57,"mtd_a": 0,"mtd_at": 0.0},{"name": "Sayanth K","ftd_d": 2,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 58,"mtd_a": 0,"mtd_at": 0.0},{"name": "Naga Katari","ftd_d": 0,"ftd_a": 0,"ftd_at": null,"mtd_d": 48,"mtd_a": 0,"mtd_at": 0.0},{"name": "Satish Kodeti","ftd_d": 0,"ftd_a": 0,"ftd_at": null,"mtd_d": 43,"mtd_a": 0,"mtd_at": 0.0},{"name": "Chinthala Kumar","ftd_d": 0,"ftd_a": 0,"ftd_at": null,"mtd_d": 47,"mtd_a": 0,"mtd_at": 0.0},{"name": "Rajesh R9","ftd_d": 3,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 45,"mtd_a": 0,"mtd_at": 0.0},{"name": "Abhimanyu Rajappan","ftd_d": 0,"ftd_a": 0,"ftd_at": null,"mtd_d": 38,"mtd_a": 0,"mtd_at": 0.0},{"name": "Ashish Sharma55","ftd_d": 0,"ftd_a": 0,"ftd_at": null,"mtd_d": 35,"mtd_a": 0,"mtd_at": 0.0},{"name": "Kanaka Kasoju","ftd_d": 1,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 38,"mtd_a": 0,"mtd_at": 0.0},{"name": "Amit Naik","ftd_d": 3,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 34,"mtd_a": 0,"mtd_at": 0.0},{"name": "Mahesh A","ftd_d": 1,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 33,"mtd_a": 0,"mtd_at": 0.0},{"name": "Sanjay Baluni","ftd_d": 1,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 28,"mtd_a": 0,"mtd_at": 0.0},{"name": "Gaurav Mishra1","ftd_d": 0,"ftd_a": 0,"ftd_at": null,"mtd_d": 25,"mtd_a": 0,"mtd_at": 0.0},{"name": "Akshay Gaikwad17","ftd_d": 1,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 28,"mtd_a": 0,"mtd_at": 0.0},{"name": "Krishnakumar S1","ftd_d": 0,"ftd_a": 0,"ftd_at": null,"mtd_d": 17,"mtd_a": 0,"mtd_at": 0.0},{"name": "Kushal Shah2","ftd_d": 0,"ftd_a": 0,"ftd_at": null,"mtd_d": 17,"mtd_a": 0,"mtd_at": 0.0},{"name": "Chethan M98","ftd_d": 0,"ftd_a": 0,"ftd_at": null,"mtd_d": 17,"mtd_a": 0,"mtd_at": 0.0},{"name": "Darshitbhai Patel","ftd_d": 2,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 17,"mtd_a": 0,"mtd_at": 0.0},{"name": "Raval Umang","ftd_d": 3,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 17,"mtd_a": 0,"mtd_at": 0.0},{"name": "Mahesh Kanagalla","ftd_d": 1,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 15,"mtd_a": 0,"mtd_at": 0.0},{"name": "Manas Deep1","ftd_d": 1,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 17,"mtd_a": 0,"mtd_at": 0.0},{"name": "Sagar Vithalani","ftd_d": 0,"ftd_a": 0,"ftd_at": null,"mtd_d": 14,"mtd_a": 0,"mtd_at": 0.0},{"name": "Ram satish Darapu","ftd_d": 0,"ftd_a": 0,"ftd_at": null,"mtd_d": 5,"mtd_a": 0,"mtd_at": 0.0},{"name": "Kiran Daaram","ftd_d": 0,"ftd_a": 0,"ftd_at": null,"mtd_d": 5,"mtd_a": 0,"mtd_at": 0.0},{"name": "Azam A","ftd_d": 0,"ftd_a": 0,"ftd_at": null,"mtd_d": 6,"mtd_a": 0,"mtd_at": 0.0},{"name": "Harshad Ghanekar1","ftd_d": 2,"ftd_a": 0,"ftd_at": 0.0,"mtd_d": 7,"mtd_a": 0,"mtd_at": 0.0},{"name": "NO SM Mapped - PP","ftd_d": 0,"ftd_a": 0,"ftd_at": null,"mtd_d": 3,"mtd_a": 0,"mtd_at": 0.0},{"name": "NO SM Mapped - DG","ftd_d": 0,"ftd_a": 0,"ftd_at": null,"mtd_d": 2,"mtd_a": 0,"mtd_at": 0.0},{"name": "NO SM Mapped - JR","ftd_d": 0,"ftd_a": 0,"ftd_at": null,"mtd_d": 1,"mtd_a": 0,"mtd_at": 0.0},{"name": "NO SM Mapped - JK","ftd_d": 0,"ftd_a": 0,"ftd_at": null,"mtd_d": 1,"mtd_a": 0,"mtd_at": 0.0},{"name": "NO SM Mapped - AJ","ftd_d": 0,"ftd_a": 0,"ftd_at": null,"mtd_d": 1,"mtd_a": 0,"mtd_at": 0.0}];
+
+const PAGE_SIZE=10;
+let smMtdPage=1,asmMtdPage=1,smFtdPage=1,asmFtdPage=1;
+let smMtdAll=[],asmMtdAll=[],smFtdAll=[],asmFtdAll=[];
+
+function pAt(v){if(v===null||v===undefined)return'\u2014';if(v===0)return'0.0%';return(v*100).toFixed(1)+'%';}
+function pAtC(v){if(v===null||v===undefined)return'#4a5870';if(v>=0.18)return'#4dff88';if(v>=0.12)return'#FF8C00';return'#FF4444';}
+
+(function(){
+  var el=document.getElementById('ticker-inner');if(!el)return;
+  var msgs=["\u26a1 18% ATTACH = ELIGIBLE \u00b7 TOP RANK = SEAT CONFIRMED", "\ud83d\udd12 PAN INDIA CONTEST CONCLUDED \u00b7 FINAL RANKINGS LOCKED", "\u2705 NATIONAL \u00b7 CONGRATULATIONS TO ALL WINNERS!", "\ud83c\udfaf TOP PERFORMERS ACROSS ALL REGIONS IDENTIFIED", "\ud83c\udfc6 ABC CHAMPIONSHIP 2026 \u00b7 1 MAR \u2013 30 APR 2026", "\ud83c\udf10 NCR + NORTH + SOUTH \u00b7 COMBINED NATIONAL LEADERBOARD"];
+  var c='';msgs.forEach(function(m){c+='<span class="tick-item">'+m+'</span><span class="tick-divider"> &#10070; </span>';});
+  el.innerHTML=c+c;
+})();
+
+function buildPageNav(curPage,total,section){
+  if(total<=PAGE_SIZE)return'';
+  var pages=Math.ceil(total/PAGE_SIZE),start=(curPage-1)*PAGE_SIZE+1,end=Math.min(curPage*PAGE_SIZE,total);
+  var nav='<div class="page-nav"><span class="pg-lbl">PAGE</span>';
+  for(var i=1;i<=pages;i++)nav+='<button class="pg-btn'+(i===curPage?' active':'')+'" onclick="event.stopPropagation();cpn(\''+section+'\','+i+')">'+i+'</button>';
+  nav+='<span class="pg-info">'+start+'\u2013'+end+' of '+total+'</span></div>';
+  return nav;
+}
+function cpn(s,p){
+  if(s==='sm_mtd')smMtdPage=p;if(s==='asm_mtd')asmMtdPage=p;
+  if(s==='sm_ftd')smFtdPage=p;if(s==='asm_ftd')asmFtdPage=p;
+  renderContent(smMtdAll,asmMtdAll,smFtdAll,asmFtdAll,false);
+}
+
+function buildMTDRows(people,page,secKey){
+  if(!people||!people.length)return'<div class="fempty">NO RESULTS FOUND</div>';
+  var start=(page-1)*PAGE_SIZE,pg=people.slice(start,start+PAGE_SIZE);
+  var T=['\uD83E\uDD47\uD83D\uDD25','\uD83E\uDD48','\uD83E\uDD49'];
+  var rows=pg.map(function(p,li){
+    var gi=start+li,atc=pAtC(p.mtd_at);
+    var trophy=(gi<3&&p.mtd_at!=null&&p.mtd_at>=0.18)?T[gi]:null;
+    var pos=trophy?'<div class="rpos" style="font-size:16px">'+trophy+'</div>':'<div class="rpos">'+(gi+1)+'</div>';
+    var rowCls=gi===0?'top1-rank-row':gi===1?'top2-row':gi===2?'top3-row':'';
+    var nameCls=gi===0?'rname top1-rank':gi===1?'rname top2-name':gi===2?'rname top3-name':'rname';
+    return'<div class="mrow '+rowCls+'" style="animation-delay:'+Math.min(li*25,500)+'ms">'+
+      '<div style="flex:1;min-width:0;display:flex;align-items:center">'+pos+
+      '<div class="'+nameCls+'">'+p.name+'</div></div>'+
+      '<div class="rabc" style="color:'+(p.mtd_a>0?'#FF8C00':'#1a3a5a')+'">'+p.mtd_a+'</div>'+
+      '<div class="rdis">'+p.mtd_d+'</div>'+
+      '<div class="rat" style="color:'+atc+'">'+pAt(p.mtd_at)+'</div></div>';
+  }).join('');
+  return rows+buildPageNav(page,people.length,secKey);
+}
+
+function buildFTDRows(people,page,section){
+  if(!people||!people.length)return'<div class="fempty">&#11088; NO ABC POLICIES ON LAST DAY &#11088;<br><span style="font-size:9px;color:#2a4a6a;letter-spacing:1px">Check contest ranking for final standings!</span></div>';
+  var start=(page-1)*PAGE_SIZE,pg=people.slice(start,start+PAGE_SIZE);
+  var rows=pg.map(function(p,i){
+    var gi=start+i,atc=pAtC(p.ftd_at);
+    return'<div class="frow" style="animation-delay:'+Math.min(i*25,600)+'ms'+(i<3?';background:#060e1a':'')+'">' +
+      '<div class="rpos">'+(gi+1)+'</div><div class="rname">'+p.name+'</div>'+
+      '<div class="frabc">'+p.ftd_a+'</div><div class="frdis">'+p.ftd_d+'</div>'+
+      '<div class="frat" style="color:'+atc+'">'+pAt(p.ftd_at)+'</div></div>';
+  }).join('');
+  return rows+buildPageNav(page,people.length,section);
+}
+
+var LEG_MTD='<div class="leg"><div class="lg-pos">#</div><div class="lg-name">NAME</div><div class="lg-abc">ABC</div><div class="lg-dis">DIS</div><div class="lg-at">ATTACH%</div></div>';
+var LEG_FTD='<div class="leg"><div class="lg-pos">#</div><div class="lg-name">NAME</div><div class="lg-abc">ABC</div><div class="lg-dis">DIS</div><div class="lg-at">ATTACH%</div></div>';
+
+function filterList(people,q,elig){
+  var out=people.slice();
+  if(q)out=out.filter(function(p){return p.name.toLowerCase().indexOf(q)!==-1;});
+  if(elig==='eligible')out=out.filter(function(p){return p.mtd_at!=null&&p.mtd_at>=0.18;});
+  else if(elig==='notyet')out=out.filter(function(p){return p.mtd_at===null||p.mtd_at<0.18;});
+  return out;
+}
+
+function renderContent(smMtd,asmMtd,smFtd,asmFtd,isSearching){
+  smMtdAll=smMtd;asmMtdAll=asmMtd;smFtdAll=smFtd;asmFtdAll=asmFtd;
+  var roleF=document.getElementById('f-role').value,html='';
+  if(roleF===''||roleF==='SM'){
+    html+='<div class="sec-hdr sm-hdr"><div class="sec-lbl">SM LEADERBOARD</div><div class="sec-sub">Sales Manager &middot; 30 APR 2026</div><div class="role-pill pill-sm">SM</div></div>'+
+      '<div class="twocol">'+
+      '<div class="colL"><div class="col-hdr"><div class="col-title">&#128197; CONTEST\'S LAST DAY PERFORMANCE &mdash; 30 APR 2026</div></div>'+LEG_FTD+buildFTDRows(smFtd,smFtdPage,'sm_ftd')+'</div>'+
+      '<div><div class="col-hdr"><div class="col-title">&#128202; CONTEST RANKING (NATIONAL — PAN INDIA)</div></div>'+LEG_MTD+buildMTDRows(smMtd,smMtdPage,'sm_mtd')+'</div>'+
+      '</div>';
+  }
+  if(roleF===''||roleF==='ASM'){
+    html+='<div class="sec-hdr asm-hdr"><div class="sec-lbl">ASM LEADERBOARD</div><div class="sec-sub">Area Sales Manager &middot; 30 APR 2026</div><div class="role-pill pill-asm">ASM</div></div>'+
+      '<div class="twocol">'+
+      '<div class="colL"><div class="col-hdr"><div class="col-title">&#128197; CONTEST\'S LAST DAY PERFORMANCE &mdash; 30 APR 2026</div></div>'+LEG_FTD+buildFTDRows(asmFtd,asmFtdPage,'asm_ftd')+'</div>'+
+      '<div><div class="col-hdr"><div class="col-title">&#128202; CONTEST RANKING (NATIONAL — PAN INDIA)</div></div>'+LEG_MTD+buildMTDRows(asmMtd,asmMtdPage,'asm_mtd')+'</div>'+
+      '</div>';
+  }
+  document.getElementById('content').innerHTML=html;
+}
+
+function render(){
+  var q=document.getElementById('srch').value.toLowerCase().trim();
+  var roleF=document.getElementById('f-role').value,eligF=document.getElementById('f-elig').value;
+  var isSearch=q.length>0;
+  if(isSearch){smMtdPage=1;asmMtdPage=1;smFtdPage=1;asmFtdPage=1;}
+  var smF=(roleF===''||roleF==='SM')?filterList(SM_DATA,q,eligF):[];
+  var asmF=(roleF===''||roleF==='ASM')?filterList(ASM_DATA,q,eligF):[];
+  var smMtd=smF.slice().sort(function(a,b){return(b.mtd_a-a.mtd_a)||((b.mtd_at||0)-(a.mtd_at||0));});
+  var asmMtd=asmF.slice().sort(function(a,b){return(b.mtd_a-a.mtd_a)||((b.mtd_at||0)-(a.mtd_at||0));});
+  var smFtd=SM_DATA.filter(function(p){return p.ftd_a>=1;}).sort(function(a,b){return(b.ftd_a-a.ftd_a)||((b.ftd_at||0)-(a.ftd_at||0));});
+  var asmFtd=ASM_DATA.filter(function(p){return p.ftd_a>=1;}).sort(function(a,b){return(b.ftd_a-a.ftd_a)||((b.ftd_at||0)-(a.ftd_at||0));});
+  renderContent(smMtd,asmMtd,smFtd,asmFtd,isSearch);
+}
+
+render();
+
+(function(){
+  var c=document.getElementById('sparks');if(!c)return;
+  var ctx=c.getContext('2d');
+  function resize(){c.width=c.offsetWidth;c.height=c.offsetHeight;}resize();
+  var pts=Array.from({length:22},function(){return{x:Math.random()*c.width,y:c.height*(.3+Math.random()*.7),vx:(Math.random()-.5)*.4,vy:-(Math.random()*.6+.3),life:Math.random(),size:Math.random()*1.5+.5,color:Math.random()>.5?'#FFB800':'#FF6B00'};});
+  function frame(){ctx.clearRect(0,0,c.width,c.height);pts.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.life-=.006;if(p.life<=0){p.life=1;p.x=Math.random()*c.width;p.y=c.height;}ctx.globalAlpha=p.life*.8;ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();});requestAnimationFrame(frame);}
+  frame();
+})();
+
+(function(){
+  var canvas=document.getElementById('fwCanvas');if(!canvas)return;
+  var ctx=canvas.getContext('2d');
+  function resize(){canvas.width=window.innerWidth;canvas.height=window.innerHeight;}
+  resize();window.addEventListener('resize',resize);
+  var particles=[];
+  var COLORS=['#FFD700','#FF6B00','#00C9A7','#4da6ff','#FF8C00','#ffffff','#FFB000','#44ffaa'];
+  function launchRocket(){
+    var x=Math.random()*canvas.width,targetY=canvas.height*(0.08+Math.random()*0.45);
+    var speed=9+Math.random()*7,color=COLORS[Math.floor(Math.random()*COLORS.length)];
+    var vy=-speed,frames=Math.abs((canvas.height-targetY)/speed),frame=0,cx=x;
+    function rocketFrame(){
+      if(frame>=frames){
+        var count=100+Math.floor(Math.random()*70);
+        for(var i=0;i<count;i++){var angle=Math.random()*Math.PI*2,spd=2+Math.random()*5;particles.push({x:cx,y:canvas.height+vy*frame,vx:Math.cos(angle)*spd,vy:Math.sin(angle)*spd,color:color,life:70+Math.random()*50,maxLife:120,size:Math.random()*2.5+0.8});}
+        return;
+      }
+      frame++;setTimeout(rocketFrame,16);
+    }
+    rocketFrame();
+  }
+  setInterval(launchRocket,900);setInterval(launchRocket,1500);setInterval(launchRocket,2200);setInterval(launchRocket,3100);
+  setTimeout(launchRocket,400);setTimeout(launchRocket,1100);setTimeout(launchRocket,1900);
+  function drawFrame(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    for(var i=particles.length-1;i>=0;i--){
+      var p=particles[i];p.x+=p.vx;p.y+=p.vy;p.vy+=0.07;p.vx*=0.97;p.life--;
+      if(p.life<=0){particles.splice(i,1);continue;}
+      ctx.globalAlpha=(p.life/p.maxLife)*0.9;ctx.fillStyle=p.color;
+      ctx.beginPath();ctx.arc(p.x,p.y,p.size*(p.life/p.maxLife),0,Math.PI*2);ctx.fill();
+    }
+    requestAnimationFrame(drawFrame);
+  }
+  drawFrame();
+})();
+</script>
+</body>
+</html>
